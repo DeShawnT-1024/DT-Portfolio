@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   DESIGN TOKENS  —  edit these to change the look of the whole site.
+   See EDITING.md for a plain-English guide. Everything below cascades.
+   ========================================================================== */
+:root {
+  /* ---- COLORS (change these hex values to recolor everything) ------------ */
+  --asphalt: #14161b; /* base background (dark) */
+  --concrete: #1f232b; /* card / panel background */
+  --concrete-2: #262b34; /* raised panel + hover state */
+  --rail: #4a5160; /* borders + very-muted labels */
+  --amber: #ff9142; /* PRIMARY accent (Atlanta streetlight warmth) */
+  --teal: #2fd9c4; /* SECONDARY accent (cool under-rink light) */
+  --chalk: #f2f0ea; /* primary text (near-white) */
+  --chalk-dim: #a7adb8; /* secondary / body text (muted, still readable) */
+
+  /* ---- FONTS (must also be loaded in index.html to work) ---------------- */
+  --font-display: "Anton", system-ui, sans-serif; /* big headers + signage */
+  --font-body: "Inter", system-ui, sans-serif; /* paragraphs + UI */
+  --font-mono: "JetBrains Mono", ui-monospace, monospace; /* tags + stats */
+
+  /* ---- SIGNATURE RINK-LINE KNOBS --------------------------------------- */
+  --track-width: 3px; /* thickness of the drawn skate line */
+  --track-weave: 26px; /* how far the line weaves side to side. Keep it modest
+                          (about 8 to 40) so it stays in the left margin. */
+
+  /* ---- TRANSLUCENT GLOWS (used for lighting; rgba of amber/teal) -------- */
+  --glow-amber: rgba(255, 145, 66, 0.4);
+  --glow-teal: rgba(47, 217, 196, 0.35);
+}
+
+/* ============================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  * {
+    border-color: var(--rail);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 96px; /* so anchor jumps clear the fixed HUD */
+  }
+
+  /* Smooth scroll only when the visitor has not asked for reduced motion */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--asphalt);
+    color: var(--chalk);
+    font-family: var(--font-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden; /* stop glows / weave from creating side-scroll */
+  }
+
+  ::selection {
+    background: var(--amber);
+    color: var(--asphalt);
+  }
+
+  /* Accessible, on-brand keyboard focus ring on every interactive element */
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400; /* Anton has one weight; it is already heavy */
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* ============================================================================
+   COMPONENT UTILITIES
+   ========================================================================== */
+@layer components {
+  /* Rink-signage label: mono, tracked-out, boxed — used for waypoints + tags */
+  .signage {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+  }
+
+  /* A concrete panel / card */
+  .panel {
+    background-color: var(--concrete);
+    border: 1px solid color-mix(in srgb, var(--rail) 55%, transparent);
+    border-radius: 16px;
+    box-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.75);
+  }
+
+  /* Readable line length for long-form text */
+  .measure {
+    max-width: 60ch;
+  }
+
+  /* Warm text glow for accent words in headlines */
+  .glow-amber-text {
+    text-shadow: 0 0 26px var(--glow-amber);
+  }
+  .glow-teal-text {
+    text-shadow: 0 0 26px var(--glow-teal);
+  }
+}
+
+/* ============================================================================
+   ASPHALT GRAIN  —  a faint noise texture over the whole page.
+   Turn it off by deleting this block (see EDITING.md).
+   ========================================================================== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Respect reduced-motion for any CSS animation utilities */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

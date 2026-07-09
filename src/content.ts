@@ -60,7 +60,7 @@ export const profile = {
   email: "deshawnt1024@gmail.com",
   phone: "(678) 227-0824",
   // Drop your real resume at public/resume.pdf. This link points there.
-  resumeUrl: "/DeShawn_Taylor_Resume.pdf",
+  resumeUrl: "/DeShawn_Taylor_Resume_Portfolio.1.pdf",
   links: {
     github: "https://github.com/DeShawnT-1024",
     linkedin: "https://www.linkedin.com/in/deshawn-taylor-524370329",

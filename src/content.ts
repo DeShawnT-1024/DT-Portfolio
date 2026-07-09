@@ -161,7 +161,7 @@ export const projects: ProjectItem[] = [
 ];
 
 export const skills: SkillGroup[] = [
-  { category: "Languages", items: ["JavaScript", "Python", "C++"] },
+  { category: "Languages", items: ["JavaScript", "Python", "C++", "Typescript"] },
   {
     category: "Web & Backend",
     items: [
@@ -192,7 +192,7 @@ export const skills: SkillGroup[] = [
       "Test-Driven Development",
     ],
   },
-  { category: "Tools", items: ["Git / GitHub", "ruff", "mypy", "black"] },
+  { category: "Tools", items: ["Git / GitHub", "ruff", "mypy", "black", "VS Code"] },
 ];
 
 export const leadership: LeadershipItem[] = [
